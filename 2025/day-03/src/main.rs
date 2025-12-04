@@ -18,8 +18,8 @@ fn main() -> io::Result<()> {
                         if j <= i {continue;}
                         let digit_10: u8 = char_10 as u8 - 48;
                         let digit_1: u8 = char_1 as u8 - 48;
-                        dbg!(digit_10);
-                        dbg!(digit_1);
+                        //dbg!(digit_10);
+                        //dbg!(digit_1);
                         let value = (digit_10 * 10 + digit_1) as i32;
                         if value > biggest {
                             biggest = value;
@@ -27,7 +27,7 @@ fn main() -> io::Result<()> {
                     }
                 }
 
-                dbg!(biggest);
+                //dbg!(biggest);
                 jolt_sum += biggest;
             }
             Err(error) => {
