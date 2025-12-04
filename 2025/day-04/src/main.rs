@@ -24,13 +24,32 @@ fn count_neighbors(shelf: &Vec<Vec<char>>, cell_row: i32, cell_col: i32) -> i32 
     count
 }
 
-fn main() -> io::Result<()> {
-    const FILE_NAME: &str = "./input.txt";
+#[derive(PartialEq, Eq, Debug)]
+enum InputFile {
+    Input,
+    InputTest,
+}
 
-    let file = File::open(FILE_NAME)?;
-    let reader = BufReader::new(file);
+impl InputFile {
+    fn as_str(&self) -> &'static str {
+        match self {
+            InputFile::Input => "./input.txt",
+            InputFile::InputTest => "./input-test.txt",
+        }
+    }
+}
 
-    const PART_TWO: bool = true;
+#[derive(PartialEq, Eq, Debug)]
+enum Part {
+    One,
+    Two,
+}
+
+fn solution(input_file_name: &str, part: Part) -> io::Result<i32> {
+
+    let input_file = File::open(input_file_name)?;
+
+    let reader = BufReader::new(input_file);
 
     let mut shelf: Vec<Vec<char>> = vec![];
 
@@ -60,7 +79,7 @@ fn main() -> io::Result<()> {
                 if count_neighbors(&shelf, row_id as i32, col_id as i32) < 4 {
                     //eprintln!("cell {} {} is accessible", row_id, col_id);
                     total_count += 1;
-                    if PART_TWO {
+                    if part == Part::Two {
                         done_anything = true;
                         shelf[row_id][col_id] = '.';
                         print_shelf(&shelf);
@@ -72,7 +91,29 @@ fn main() -> io::Result<()> {
         if !done_anything { break; }
     }
 
-    println!("{:?}", total_count);
+    Ok(total_count)
+
+}
+
+
+
+fn main() -> io::Result<()> {
+    
+    let input = InputFile::Input.as_str();
+    let input_test = InputFile::InputTest.as_str();
+
+    let solution_1_test = solution(input_test, Part::One)?;
+    let solution_1 = solution(input, Part::One)?;
+    let solution_2_test = solution(input_test, Part::Two)?;
+    let solution_2 =solution(input, Part::Two)?;
+
+    assert_eq!(solution_1_test, 13);
+    println!("{}", solution_1);
+    assert_eq!(solution_1, 1489);
+
+    assert_eq!(solution_2_test, 43);
+    println!("{}", solution_2);
+    assert_eq!(solution_2, 8890);
 
     Ok(())
 }
