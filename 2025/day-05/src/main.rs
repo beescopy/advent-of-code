@@ -27,25 +27,25 @@ fn normalize_ranges(ranges: Vec<(u64, u64)>) -> Vec<(u64, u64)>{
     let mut ranges_b = ranges.clone();
     let mut return_ranges = ranges.clone();
     loop {
-        eprintln!("----------------------------------------------------------------------");
-        dbg!(&ranges_a);
-        dbg!(&ranges_b);
-        dbg!(&return_ranges);
+        //eprintln!("----------------------------------------------------------------------");
+        //dbg!(&ranges_a);
+        //dbg!(&ranges_b);
+        //dbg!(&return_ranges);
         let mut did_something = false;
         'outer: for (a, range_a) in ranges_a.iter().enumerate() {
             for (b, range_b) in ranges_b.iter().enumerate() {
                 if a == b { continue; }
                 if range_a.0 > range_b.0 && range_a.1 < range_b.1 {
-                    eprintln!("case 1");
+                    //eprintln!("case 1");
                     return_ranges[a].0 = range_b.0;
                     return_ranges[a].1 = range_b.1;
                     return_ranges.remove(b);
                     did_something = true;
                     break 'outer;
                 } else if  range_a.0 <= range_b.0 && range_a.1 >= range_b.0 && range_a.1 <= range_b.1 {
-                    eprintln!("case 2");
-                    dbg!(range_a);
-                    dbg!(range_b);
+                    //eprintln!("case 2");
+                    //dbg!(range_a);
+                    //dbg!(range_b);
                     return_ranges[a].0 = range_a.0;
                     return_ranges[a].1 = range_b.1;
                     return_ranges.remove(b);
@@ -125,10 +125,10 @@ fn main() -> io::Result<()> {
     assert_eq!(solution_1_test, 3);
     println!("{}", solution_1);
     assert_eq!(solution_1,      638);
+
     assert_eq!(solution_2_test, 14);
     println!("{}", solution_2);
-    eprintln!("403000440680826 is too high");
     assert_eq!(solution_2, 352946349407338);
-    return Ok(());
 
+    return Ok(());
 }

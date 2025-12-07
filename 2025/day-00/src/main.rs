@@ -61,5 +61,5 @@ fn main() -> io::Result<()> {
     println!("{}", solution_2);
     assert_eq!(solution_2, 1);
 
-    Ok(())
+    return Ok(());
 }
