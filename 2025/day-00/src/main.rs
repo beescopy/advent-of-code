@@ -49,15 +49,16 @@ fn main() -> io::Result<()> {
     let input_test = InputFile::InputTest.as_str();
 
     let solution_1_test = solution(input_test, Part::One)?;
-    let solution_1      = solution(input, Part::One)?;
-    let solution_2_test = solution(input_test, Part::Two)?;
-    let solution_2      = solution(input, Part::Two)?;
-
     assert_eq!(solution_1_test, 1);
+
+    let solution_1      = solution(input, Part::One)?;
     println!("{}", solution_1);
     assert_eq!(solution_1,      1);
-
+    
+    let solution_2_test = solution(input_test, Part::Two)?;
     assert_eq!(solution_2_test, 1);
+    
+    let solution_2      = solution(input, Part::Two)?;
     println!("{}", solution_2);
     assert_eq!(solution_2, 1);
 
