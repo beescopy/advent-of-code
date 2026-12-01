@@ -2,6 +2,7 @@
 # Advent of Code #
 # Day 01         #
 # 01/12/2026     #
+# 0wrx: AI:0     #
 # ============== #
 
 rm(list = ls())
