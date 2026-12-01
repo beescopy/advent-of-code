@@ -22,7 +22,7 @@ input |>
   as.integer() |>
   prod()
 
-# Idenitfy three least common IDs and multiply them
+# Identify three least common IDs and multiply them
 input |>
   table() |>
   sort(decreasing = TRUE) |>
