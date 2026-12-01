@@ -11,7 +11,7 @@ def get_product_of_three_biggest(list : [int], lowest_possible : int = 0) -> int
         result *= least_common
     return result
 
-content = open("input.txt", "r")
+content = open("../../input/day-01/input.txt", "r")
 list_of_nums = [0]*1000
 
 # count occurrences
