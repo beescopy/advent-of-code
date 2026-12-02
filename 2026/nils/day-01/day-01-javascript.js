@@ -1,0 +1,3 @@
+var l = document.getElementsByTagName("PRE")[0].innerText.replace("\"", "").split("\n").filter(x => x.length > 1).map(x => parseInt(x))
+console.log(Array.from(new Set(l.sort((a, b) => l.filter(x => x==b).length -  l.filter(x => x==a).length))).slice(0, 3).reduce((acc, x) => acc * x))
+console.log(Array.from(new Set(l.sort((a, b) => l.filter(x => x==a).length -  l.filter(x => x==b).length))).slice(0, 3).reduce((acc, x) => acc * x))
