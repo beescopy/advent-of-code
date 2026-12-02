@@ -1,74 +1,55 @@
 #!/bin/env python3
 #0wrx:AI:0
 
-input_test = open("../../input/day-02/input-test.txt", "r").readline()
-input_real = open("../../input/day-02/input.txt", "r").readline()
-test_cases = [["obbvb", 16, 1], ["roygbv", 11, 1], ["vbgyor", 30, 1], ["vvvvvv", 35, 1], ["rybryb", 32, 2]]
+INPUT_PROGRAM : str = open("../../input/day-02/input.txt", "r").readline()
+TEST_CASES = [["obbvb", 16, 1], ["roygbv", 11, 1], ["vbgyor", 30, 1], ["vvvvvv", 35, 1], ["rybryb", 32, 2], ["vrvbvg", 33, 2], ["groovyyoyo", 55, 2], ["roygbvroygbvroygbv", 103, 2]]
 
-waypoints = "roygbv"
-print(waypoints)
-print(waypoints[1:]+waypoints[:1])
+WAYPOINTS : [str] = list("roygbv")
 
-for i in range(20):
-    i = i % len(waypoints)
-    print(waypoints[i:]+waypoints[:i])
+LOGLEVEL : int = 2
 
-#my_str = input()
-
-LEVEL = 4
-
+# printing function for debug messages
 def debug_print(msg : str, msg_level : int = 4) -> None:
-    if msg_level <= LEVEL:
+    if msg_level <= LOGLEVEL:
         print(msg)
 
+# compute the distance the robot will travel, using the program
 def compute_travel(program : str, waypoints : [str]) -> int:
-    debug_print(program)
-    debug_print(waypoints)
-    robot_position = 0
-    found_at_index = 0
-    for instruction in program:
+    robot_position : int = 0
+    found_at_index : int = 0
+    for instruction_to_search_for in program:
         waypoints = waypoints[found_at_index % 6:] + waypoints[: found_at_index % 6]
-        debug_print("searching for: " + str(instruction))
-        debug_print("searching in: ")
-        debug_print(waypoints)
-        found_at_index = waypoints.index(instruction)
-        debug_print("found at index: " + str(found_at_index))
+        debug_print(f"{instruction_to_search_for=}")
+        debug_print(f"{waypoints=}")
+        found_at_index= waypoints.index(instruction_to_search_for)
         if found_at_index == 0:
             found_at_index = 6
-        debug_print("found at index: " + str(found_at_index))
         robot_position += found_at_index
-        debug_print("robot is now at: " + str(robot_position))
+        debug_print(f"{robot_position=}")
     return robot_position
 
+# count colors and assemble new program
 def rearrange_program(program : str) -> str:
-    new_program = ""
+    new_program : str = ""
     for i in range(6):
-        counter = 0
-        color = "rvbgyo"[i]
-        print(color)
+        counter : int = 0
+        color : str = "rvbgyo"[i]
         for character in program:
             if character == color:
                 counter += 1
-
         new_program += color*counter
     return new_program
 
-for test_case in test_cases:
-    debug_print(test_case)
-    program = test_case[0]
-    debug_print("program: " + program)
+for test_case in TEST_CASES:
+    program : str = test_case[0]
     if test_case[2] == 2:
-        program = rearrange_program(program)
-        debug_print("program (rearranged): " + program)
-    expected_result = test_case[1]
-    computed_result = compute_travel(program, list(waypoints))
+        program : str = rearrange_program(program)
+    expected_result : str = test_case[1]
+    computed_result : int = compute_travel(program, WAYPOINTS)
     if computed_result == expected_result:
         debug_print("Test successful.", 2)
     else:
-        debug_print("computed_result: " + str(computed_result) + " does not match expected_result " + str(expected_result), 2)
+        debug_print(f"{computed_result=} is not {expected_result=}")
 
-print(compute_travel(input_real, list(waypoints)))
-print(compute_travel(rearrange_program(input_real), list(waypoints)))
-
-print(input_real)
-print(rearrange_program(input_real))
+print(compute_travel(INPUT_PROGRAM, WAYPOINTS))
+print(compute_travel(rearrange_program(INPUT_PROGRAM), WAYPOINTS))
