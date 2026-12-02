@@ -2,7 +2,7 @@
 # Advent of Code #
 # Day 02         #
 # 02/12/2026     #
-# 0rwx: AI: 0    #
+# 0rwx: AI:0    #
 # ============== #
 
 rm(list = ls())
@@ -16,7 +16,7 @@ library(stringr)
 # Load program
 program <- scan("input.txt", what="")
 
-# Define function to calculate travelled distance
+# Define function to calculate traveled distance
 get_distance <- function (program) {
   
   # Segment program into individual waypoints
@@ -33,7 +33,7 @@ get_distance <- function (program) {
   # Create empty list for individual distances
   distances <- list()
   
-  # Continue travelling until robot arrives at last waypoint
+  # Continue traveling until robot arrives at last waypoint
   for (i in 1:length(waypoints)) {
     
     # Get next instruction
@@ -43,7 +43,7 @@ get_distance <- function (program) {
     if (position == instruction) {
       next_distance <- nchar(pattern)
       
-      # Add travelled distance to list
+      # Add traveled distance to list
       distances[[i]] <- next_distance
       next
     } else { # Otherwise calculate distance
@@ -69,7 +69,7 @@ get_distance <- function (program) {
         # Check if next waypoint matches instruction
         if (next_waypoint == instruction) {
           
-          # Add travelled distance to list
+          # Add traveled distance to list
           distances[[i]] <- next_distance
           next
         }
@@ -80,7 +80,7 @@ get_distance <- function (program) {
     position <- instruction
   }
   
-  # Finally, sum all travelled distances to get total
+  # Finally, sum all traveled distances to get total
   distances |> 
     unlist() |> 
     sum()
@@ -89,7 +89,7 @@ get_distance <- function (program) {
 # Apply function to original program
 get_distance(program)
 
-# Define function to maximize travelled distance
+# Define function to maximize traveled distance
 max_distance <- function (program) {
   
   # Segment program into individual waypoints
@@ -121,7 +121,7 @@ max_distance <- function (program) {
   # Create empty list for individual distances
   distances <- list()
   
-  # Continue travelling until robot arrives at last waypoint
+  # Continue traveling until robot arrives at last waypoint
   for (i in 1:length(waypoints)) {
     
     # Get next instruction
@@ -131,7 +131,7 @@ max_distance <- function (program) {
     if (position == instruction) {
       next_distance <- nchar(pattern)
       
-      # Add travelled distance to list
+      # Add traveled distance to list
       distances[[i]] <- next_distance
       next
     } else { # Otherwise calculate distance
@@ -157,7 +157,7 @@ max_distance <- function (program) {
         # Check if next waypoint matches instruction
         if (next_waypoint == instruction) {
           
-          # Add travelled distance to list
+          # Add traveled distance to list
           distances[[i]] <- next_distance
           next
         }
@@ -168,7 +168,7 @@ max_distance <- function (program) {
     position <- instruction
   }
   
-  # Finally, sum all travelled distances to get total
+  # Finally, sum all traveled distances to get total
   distances |> 
     unlist() |> 
     sum()
