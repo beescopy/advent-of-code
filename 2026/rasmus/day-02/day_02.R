@@ -2,7 +2,7 @@
 # Advent of Code #
 # Day 02         #
 # 02/12/2026     #
-# Orwx: AI: 0    #
+# 0rwx: AI: 0    #
 # ============== #
 
 rm(list = ls())
