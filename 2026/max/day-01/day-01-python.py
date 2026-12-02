@@ -1,5 +1,11 @@
 #!/bin/env python3
-#0wrx:AI:0
+# ============== #
+# Advent of Code #
+# day-01         #
+# 2026-12-01     #
+# 0wrx: AI:0     #
+# ============== #
+
 import sys
 
 def get_product_of_three_biggest(list : [int], lowest_possible : int = 0) -> int:

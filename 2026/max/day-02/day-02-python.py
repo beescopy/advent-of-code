@@ -1,5 +1,10 @@
 #!/bin/env python3
-#0wrx:AI:0
+# ============== #
+# Advent of Code #
+# day-02         #
+# 2026-12-02     #
+# 0wrx: AI:0     #
+# ============== #
 
 INPUT_PROGRAM : str = open("../../input/day-02/input.txt", "r").readline()
 TEST_CASES = [["obbvb", 16, 1], ["roygbv", 11, 1], ["vbgyor", 30, 1], ["vvvvvv", 35, 1], ["rybryb", 32, 2], ["vrvbvg", 33, 2], ["groovyyoyo", 55, 2], ["roygbvroygbvroygbv", 103, 2]]
