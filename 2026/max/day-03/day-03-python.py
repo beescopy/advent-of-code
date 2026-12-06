@@ -1,13 +1,13 @@
 #!/bin/env python3
-# ============== #
-# Advent of Code #
-# day-03         #
-# 2026-12-03     #
-# 0wrx: AI:0     #
-# ============== #
+# =================== #
+# Advent of Code 2026 #
+# day-03              #
+# 2026-12-03          #
+# 0wrx: AI:0          #
+# =================== #
 
 FILE_CONTENT = open("../../input/day-03/input.txt", "r")
-LOGLEVEL : int = 4
+LOGLEVEL: int = 4
 
 # printing function for debug messages
 def debug_print(msg : str, msg_level : int = 4) -> None:
@@ -18,15 +18,14 @@ def var_debug(msg : str, msg_level : int = 4) -> None:
     if msg_level <= LOGLEVEL:
         print(f"{msg=}")
 
-forest : [str] = []
-square_counter : int = 0
-height : int = 0
+forest: [str] = []
+square_counter: int = 0
 
 for line in FILE_CONTENT:
     forest.append(line[:-1])
-    height += 1
 
-width : int = len(forest[0])
+height: int = len(forest)
+width: int = len(forest[0])
 
 print(f"{height=}")
 print(f"{width=}")
