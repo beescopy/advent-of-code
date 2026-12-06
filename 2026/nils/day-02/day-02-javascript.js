@@ -1,0 +1,2 @@
+document.getElementsByTagName("PRE")[0].innerText.replaceAll("r", "0").replaceAll("o", "1").replaceAll("y", "2").replaceAll("g", "3").replaceAll("b", "4").replaceAll("v", "5").replaceAll("\n", "").split("").map(x => parseInt(x)).reduce((acc, x) => acc + ((x - (acc % 6)) > 0 ? (x - (acc % 6)) : (x - (acc % 6) + 6)), 0)
+document.getElementsByTagName("PRE")[0].innerText.replaceAll("\n", "").length * 6 - 5
